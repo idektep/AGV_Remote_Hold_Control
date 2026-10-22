@@ -1,9 +1,12 @@
+
 #include <WiFi.h>
 #include <WebServer.h>
 
 // ----------------------
 // Access Point Settings
 // ----------------------
+
+// กำหนดชื่อ WiFi และ Password
 const char* ssid = "__________";
 const char* password = "__________";
 
@@ -73,15 +76,26 @@ String webpage = R"rawliteral(
 
   <div class="controller">
     <div class="empty"></div>
+
+    <!-- Forward Button -->
     <button class="btn" onmousedown="startCmd('forward')" onmouseup="stopCmd()" onmouseleave="stopCmd()" ontouchstart="startCmd('forward')" ontouchend="stopCmd()" ontouchcancel="stopCmd()">Forward</button>
+
     <div class="empty"></div>
 
+    <!-- กำหนดคำสั่งปุ่ม Left -->
     <button class="btn" onmousedown="startCmd('_____')" onmouseup="stopCmd()" onmouseleave="stopCmd()" ontouchstart="startCmd('_____')" ontouchend="stopCmd()" ontouchcancel="stopCmd()">Left</button>
+
+    <!-- Stop Button -->
     <button class="btn stop" onclick="stopCmd()">Stop</button>
+
+    <!-- กำหนดคำสั่งปุ่ม Right -->
     <button class="btn" onmousedown="startCmd('_____')" onmouseup="stopCmd()" onmouseleave="stopCmd()" ontouchstart="startCmd('_____')" ontouchend="stopCmd()" ontouchcancel="stopCmd()">Right</button>
 
     <div class="empty"></div>
-    <button >__________ </button>
+
+    <!-- สร้างปุ่ม Backward -->
+    <button>__________</button>
+
     <div class="empty"></div>
   </div>
 
@@ -107,36 +121,45 @@ String webpage = R"rawliteral(
 // ----------------------
 // Route Functions
 // ----------------------
+
 void handleRoot() {
   server.send(200, "text/html", webpage);
 }
 
+// Forward
 void handleForward() {
   forward(0);
   server.send(200, "text/plain", "Forward");
 }
 
+// Backward
 void handleBackward() {
-  
-  //Add function backward
-  
+
+  // เพิ่มคำสั่งให้ AGV ถอยหลัง
+
+
   server.send(200, "text/plain", "Backward");
 }
 
+// Left
 void handleLeft() {
 
-  //Add function turn_left
-  
+  // เพิ่มคำสั่งให้ AGV เลี้ยวซ้าย
+
+
   server.send(200, "text/plain", "Left");
 }
 
+// Right
 void handleRight() {
 
-  //Add function turn_right
-  
+  // เพิ่มคำสั่งให้ AGV เลี้ยวขวา
+
+
   server.send(200, "text/plain", "Right");
 }
 
+// Stop
 void handleStop() {
   stop(0);
   server.send(200, "text/plain", "Stop");
